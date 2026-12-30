@@ -1,6 +1,6 @@
 {
   "name": "@askkim/pedigree-reports",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-alpha.3",
   "private": false,
   "description": "Reports directory, preview tables, report catalog, and report generators plugin for The Free Pedigree Project.",
   "license": "AGPL-3.0-or-later",
@@ -29,6 +29,18 @@
     "./reportCatalog": {
       "types": "./src/reportCatalog.ts",
       "import": "./src/reportCatalog.ts"
+    },
+    "./reportTypes": {
+      "types": "./src/reportTypes.ts",
+      "import": "./src/reportTypes.ts"
+    },
+    "./reportHelpers": {
+      "types": "./src/reportHelpers.ts",
+      "import": "./src/reportHelpers.ts"
+    },
+    "./exportFormats": {
+      "types": "./src/exportFormats.ts",
+      "import": "./src/exportFormats.ts"
     }
   },
   "files": [
