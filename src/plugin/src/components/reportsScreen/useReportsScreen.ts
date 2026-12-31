@@ -79,13 +79,17 @@ export function useReportsScreen({
 
   const youth4hBooksEnabled = isAppRouteEnabled('youth-4h-books');
   const youthFfaBooksEnabled = isAppRouteEnabled('youth-ffa-books');
+  const economicsEnabled = isAppRouteEnabled('economics');
+  const crmEnabled = isAppRouteEnabled('crm');
   const catalogEntries = useMemo(() => {
     if (!selectedSpeciesProfile) return [];
     return buildReportCatalogForSpecies(selectedSpeciesProfile, {
       youth4hBooksEnabled,
       youthFfaBooksEnabled,
+      economicsEnabled,
+      crmEnabled,
     });
-  }, [selectedSpeciesProfile, youth4hBooksEnabled, youthFfaBooksEnabled]);
+  }, [selectedSpeciesProfile, youth4hBooksEnabled, youthFfaBooksEnabled, economicsEnabled, crmEnabled]);
 
   const categories = useMemo(() => collectReportCategories(catalogEntries), [catalogEntries]);
   const filteredCatalogEntries = useMemo(
