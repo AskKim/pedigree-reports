@@ -50,6 +50,10 @@ interface ReportCatalogModuleOptions {
   readonly youth4hBooksEnabled?: boolean;
   /** When false, the FFA organization's youth project report is omitted. Defaults to true. */
   readonly youthFfaBooksEnabled?: boolean;
+  /** When false, the economics report is omitted, because the `economics` module owns it. */
+  readonly economicsEnabled?: boolean;
+  /** When false, both buyer waitlist and reservations reports are omitted, because `crm` owns them. */
+  readonly crmEnabled?: boolean;
 }
 
 export function buildReportCatalogForSpecies(
@@ -60,6 +64,9 @@ export function buildReportCatalogForSpecies(
   const spLower = spName.toLowerCase();
   const youth4hEnabled = options.youth4hBooksEnabled ?? true;
   const youthFfaEnabled = options.youthFfaBooksEnabled ?? true;
+  // A report whose module is hidden leaves with it, the same way the youth books do.
+  const economicsEnabled = options.economicsEnabled ?? true;
+  const crmEnabled = options.crmEnabled ?? true;
   const youthOrgLabel = [
     youth4hEnabled ? '4-H' : null,
     youthFfaEnabled ? 'FFA' : null,
@@ -298,5 +305,12 @@ export function buildReportCatalogForSpecies(
       iconKey: 'income',
     },
   ];
-  return entries.filter((entry) => entry.id !== 'youth-project-report' || youthOrgLabel.length > 0);
+  return entries.filter((entry) => {
+    if (entry.id === 'youth-project-report') return youthOrgLabel.length > 0;
+    if (entry.id === 'economics-report') return economicsEnabled;
+    if (entry.id === 'crm-waitlist-report' || entry.id === 'crm-reservations-deposits-report') {
+      return crmEnabled;
+    }
+    return true;
+  });
 }
